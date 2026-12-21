@@ -22,17 +22,13 @@
     if (!saved || saved === 'system') setTheme(event.matches);
   });
 
-  // Keep the PDF link usable without dialog support and for new-tab clicks.
-  document.querySelectorAll('.overview-link').forEach(link => {
-    const dialog = link.closest('.pub-entry').querySelector('.paper-overview');
-    if (!dialog || !dialog.showModal) return;
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      dialog.showModal();
-      dialog.scrollTop = 0;
-    });
+  document.querySelectorAll('.overview-btn').forEach(button => {
+    const dialog = document.getElementById(button.getAttribute('commandfor'));
+    // Browsers with native command support can open the dialog before JS loads.
+    if (!('commandForElement' in button)) {
+      button.addEventListener('click', () => dialog.showModal());
+    }
+    dialog.addEventListener('close', () => { dialog.scrollTop = 0; });
     dialog.addEventListener('click', event => {
       if (event.target === dialog) dialog.close();
     });

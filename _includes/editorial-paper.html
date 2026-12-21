@@ -6,7 +6,6 @@
   {% assign has_links = true %}
   {% assign overview = paper.overview %}
   {% assign overview_path = overview.name | slugify | prepend: '/files/overviews/' %}
-  {% assign overview_pdf = overview_path | append: '.pdf' | relative_url %}
 {% endif %}
 {% if paper.bibtex and paper.bibtex != empty %}{% assign has_links = true %}{% endif %}
 <article class="research-paper pub-entry" id="paper-{{ paper.id | escape }}">
@@ -20,7 +19,7 @@
       {% if paper.paper and paper.paper != empty %}<a href="{{ paper.paper }}">Paper</a>{% endif %}
       {% if paper.code and paper.code != empty %}<a href="{{ paper.code }}">Code</a>{% endif %}
       {% if paper.overview %}
-      <a class="overview-link" href="{{ overview_pdf }}" target="_blank" rel="noopener" aria-label="Overview of {{ overview.name | escape }}">Overview</a>
+      <button type="button" class="overview-btn" command="show-modal" commandfor="overview-dialog-{{ paper.id }}" aria-haspopup="dialog" aria-label="Overview of {{ overview.name | escape }}">Overview</button>
       {% endif %}
       {% if paper.bibtex and paper.bibtex != empty %}
       <button class="cite-btn" type="button" aria-label="Copy BibTeX for {{ paper.title | escape }}" aria-describedby="cite-status-{{ paper.id }}">BibTeX</button>
@@ -29,7 +28,7 @@
     </div>
     {% endif %}
     {% if paper.overview %}
-    <dialog class="paper-overview" aria-labelledby="overview-{{ paper.id }}">
+    <dialog class="paper-overview" id="overview-dialog-{{ paper.id }}" aria-labelledby="overview-{{ paper.id }}">
       <div class="overview-content">
         <header class="overview-header">
           <h2 id="overview-{{ paper.id }}">{{ overview.name | escape }}</h2>

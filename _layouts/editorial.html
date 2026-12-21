@@ -29,7 +29,7 @@ layout: compress
       <div class="footer-signature">Chanuk Lee</div>
       <div class="footer-meta"><span>&copy; {{ site.time | date: '%Y' }}</span><span>Built with <a href="https://jekyllrb.com">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a></span></div>
     </footer>
-    <script src="{{ '/assets/js/editorial.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/editorial.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     {% include analytics.html %}
   </body>
 </html>
