@@ -24,7 +24,7 @@
     figure_width: 2700
     figure_height: 874
     question: Is thinking longer always the right thing to do?
-    observation: Verbalizing uncertainty can signal a knowledge gap, but it cannot fill it.
+    observation: Verbalizing uncertainty can signal a knowledge bottleneck, but it cannot resolve it.
     idea: Train small reasoning models to turn expressions of uncertainty into targeted queries for missing knowledge.
     takeaway: Effective test-time scaling requires choosing the right reasoning operation, not simply allocating more compute.
     alt: A small model asks a larger model for missing knowledge about cylinder drag. The plots compare accuracy and cost across models.
