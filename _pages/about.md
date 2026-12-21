@@ -13,8 +13,7 @@ redirect_from:
     <h1 id="profile-name">Chanuk Lee</h1>
     <div class="hero-bio">
       <p>Hi, I’m Chanuk, a junior undergraduate at <a href="https://cs.kaist.ac.kr">KAIST</a>, advised by Prof. <a href="http://www.sungjuhwang.com">Sung Ju Hwang</a> at the <a href="https://www.mlai-kaist.com">MLAI Lab</a>.</p>
-      <p>My research focuses on building intelligent systems that make effective use of limited resources. I study how to improve reasoning performance while reducing the computation and supervision required for post-training [<a href="{{ '/publications/' | relative_url }}#paper-sage" aria-label="Publication 1: SAGE">1</a>, <a href="{{ '/publications/' | relative_url }}#paper-nudgerl" aria-label="Publication 2: NudgeRL">2</a>, <a href="{{ '/publications/' | relative_url }}#paper-surprising-success-repeated-failure" aria-label="Publication 3: Surprising Success, Repeated Failure">3</a>], and how models can recognize when their own capabilities are insufficient and selectively leverage external resources at inference time <a href="{{ '/publications/' | relative_url }}#paper-knowing-when-thinking-is-not-enough" aria-label="Publication 4: Knowing When Thinking Is Not Enough">[4]</a>.</p>
-      <p>More broadly, I am interested in learning and inference systems that allocate computation, information, and external resources where they are most useful. This includes efficient post-training, test-time scaling, tool-augmented reasoning, and self-improving agents that learn through interaction.</p>
+      <p>My research focuses on reasoning and post-training for LLMs and LLM-based agents.</p>
     </div>
     <nav class="contact-links" aria-label="Contact and academic profiles">
       <a href="mailto:{{ site.author.email }}">Email</a>
@@ -31,6 +30,7 @@ redirect_from:
 <section class="news-strip" aria-labelledby="news-heading">
   <h2 id="news-heading">News</h2>
   <ul>
+    <li><time datetime="2026-12">Dec 2026</time><span><a href="https://arxiv.org/pdf/2609.33781">EAPO</a> has been accepted to <strong>ICLR 2027</strong>! <span aria-label="celebration">🎉</span></span></li>
     <li><time datetime="2026-09">Sep 2026</time><span><a href="https://arxiv.org/pdf/2609.34327">FlyBy</a> and <a href="https://arxiv.org/pdf/2609.33781">EAPO</a> are now on arXiv.</span></li>
     <li><time datetime="2026-09">Sep 2026</time><span><a href="https://arxiv.org/pdf/2605.15726">NudgeRL</a> has been accepted to the <strong>MATH-AI@NeurIPS 2026</strong> workshop! <span aria-label="celebration">🎉</span></span></li>
     <li><time datetime="2026-05">May 2026</time><span><a href="https://arxiv.org/pdf/2605.15726">NudgeRL</a> is now on arXiv.</span></li>
@@ -60,6 +60,7 @@ redirect_from:
     <div class="service-entry">
       <h3>Reviewer</h3>
       <ul>
+        <li>ICLR 2027</li>
         <li>MATH-AI@NeurIPS 2026</li>
       </ul>
     </div>

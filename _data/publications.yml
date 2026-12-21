@@ -7,6 +7,7 @@
 #   category: preprint
 #   status: "Submitted to arXiv; announcement pending"
 # Add paper, code, and bibtex fields when available.
+# An optional overview uses files/overviews/<lowercase name>.pdf and .png.
 
 - id: knowing-when-thinking-is-not-enough
   selected: true
@@ -18,6 +19,15 @@
   category: preprint
   paper: https://arxiv.org/pdf/2609.34327
   code: https://github.com/tally0818/FlyBy
+  overview:
+    name: FlyBy
+    figure_width: 2700
+    figure_height: 874
+    question: Is thinking longer always the right thing to do?
+    observation: Verbalizing uncertainty can signal a knowledge gap, but it cannot fill it.
+    idea: Train small reasoning models to turn expressions of uncertainty into targeted queries for missing knowledge.
+    takeaway: Effective test-time scaling requires choosing the right reasoning operation, not simply allocating more compute.
+    alt: A small model asks a larger model for missing knowledge about cylinder drag. The plots compare accuracy and cost across models.
   bibtex: |
     @misc{lee2026knowingthinkingenoughteaching,
       title={Knowing When Thinking Is Not Enough: Teaching Small Reasoning Models to Reason Beyond Their Parametric Knowledge},
@@ -31,20 +41,18 @@
 - id: surprising-success-repeated-failure
   title: "Surprising Success, Repeated Failure: Entropy-Guided Credit Assignment for Exploration in LLM Reasoning"
   authors: "Woongyeong Yeo, Minki Kang, <strong>Chanuk Lee</strong>, Sangwoo Park, Jinheon Baek†, Sung Ju Hwang†"
-  authors_note: "† Corresponding authors"
-  venue: arXiv
-  year: 2026
-  category: preprint
+  authors_note: "† Equal advising"
+  venue: ICLR
+  year: 2027
+  category: conference
   paper: https://arxiv.org/pdf/2609.33781
   code: https://github.com/wgcyeo/EAPO
   bibtex: |
-    @misc{yeo2026surprisingsuccessrepeatedfailure,
+    @inproceedings{yeo2027surprisingsuccessrepeatedfailure,
       title={Surprising Success, Repeated Failure: Entropy-Guided Credit Assignment for Exploration in LLM Reasoning},
       author={Woongyeong Yeo and Minki Kang and Chanuk Lee and Sangwoo Park and Jinheon Baek and Sung Ju Hwang},
-      year={2026},
-      eprint={2609.33781},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
+      booktitle={International Conference on Learning Representations},
+      year={2027},
       url={https://arxiv.org/abs/2609.33781}
     }
 - id: nudgerl
@@ -56,6 +64,15 @@
   category: workshop
   paper: https://arxiv.org/pdf/2605.15726
   code: https://github.com/tally0818/NudgeRL
+  overview:
+    name: NudgeRL
+    figure_width: 2700
+    figure_height: 828
+    question: Can we explore more effectively without sampling more?
+    observation: Sampling more rollouts does not necessarily lead to meaningful strategy diversity.
+    idea: Use lightweight strategy hints to guide exploration, then transfer the discovered behaviors back to the original policy.
+    takeaway: Structured exploration can be more compute-efficient than brute-force rollout scaling.
+    alt: Three guided rollouts explore three distinct solution strategies, while two of the three unguided rollouts repeat the same strategy.
   bibtex: |
     @article{lee2026nudging,
       title={Nudging Beyond the Comfort Zone: Efficient Strategy-Guided Exploration for RLVR},
@@ -64,6 +81,7 @@
       year={2026}
     }
 - id: sage
+  selected: true
   title: "SAGE: Shaping Anchors for Guided Exploration in RLVR of LLMs"
   authors: "<strong>Chanuk Lee</strong>, Minki Kang, Sung Ju Hwang"
   venue: ICML
@@ -71,6 +89,15 @@
   category: conference
   paper: https://arxiv.org/pdf/2605.18864
   code: https://github.com/tally0818/SAGE
+  overview:
+    name: SAGE
+    figure_width: 2700
+    figure_height: 1147
+    question: Can we improve accuracy without sacrificing exploration?
+    observation: Reverse-KL regularization can suppress exploration of alternative reasoning modes.
+    idea: Reshape the reference distribution instead of removing the regularization.
+    takeaway: Reshaping the policy’s anchor mitigates mode collapse and improves both coverage and accuracy.
+    alt: The shaped anchor lets the policy discover another reasoning mode. The plot compares Pass@1 and Pass@256 with and without SAGE.
   bibtex: |
     @article{lee2026sage,
       title={SAGE: Shaping Anchors for Guided Exploration in RLVR of LLMs},

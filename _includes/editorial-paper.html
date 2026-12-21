@@ -2,9 +2,15 @@
 {% assign has_links = false %}
 {% if paper.paper and paper.paper != empty %}{% assign has_links = true %}{% endif %}
 {% if paper.code and paper.code != empty %}{% assign has_links = true %}{% endif %}
+{% if paper.overview %}
+  {% assign has_links = true %}
+  {% assign overview = paper.overview %}
+  {% assign overview_path = overview.name | slugify | prepend: '/files/overviews/' %}
+  {% assign overview_pdf = overview_path | append: '.pdf' | relative_url %}
+{% endif %}
 {% if paper.bibtex and paper.bibtex != empty %}{% assign has_links = true %}{% endif %}
 <article class="research-paper pub-entry" id="paper-{{ paper.id | escape }}">
-  <div class="paper-meta"><span class="paper-venue{% if paper.category == 'conference' %} paper-venue--conference{% endif %}">{{ paper.venue }}</span><span class="paper-year">{{ paper.year }}</span></div>
+  <div class="paper-meta"><span class="paper-venue">{{ paper.venue }}</span><span class="paper-year">{{ paper.year }}</span></div>
   <div class="paper-body">
     <h3 class="paper-title">{% if include.number %}[{{ include.number }}] {% endif %}{% if paper.paper and paper.paper != empty %}<a href="{{ paper.paper }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
     {% if paper.authors and paper.authors != empty %}<p class="paper-authors">{{ paper.authors }}</p>{% endif %}
@@ -13,11 +19,35 @@
     <div class="paper-links">
       {% if paper.paper and paper.paper != empty %}<a href="{{ paper.paper }}">Paper</a>{% endif %}
       {% if paper.code and paper.code != empty %}<a href="{{ paper.code }}">Code</a>{% endif %}
+      {% if paper.overview %}
+      <a class="overview-link" href="{{ overview_pdf }}" target="_blank" rel="noopener" aria-label="Overview of {{ overview.name | escape }}">Overview</a>
+      {% endif %}
       {% if paper.bibtex and paper.bibtex != empty %}
       <button class="cite-btn" type="button" aria-label="Copy BibTeX for {{ paper.title | escape }}" aria-describedby="cite-status-{{ paper.id }}">BibTeX</button>
       <span class="cite-status" id="cite-status-{{ paper.id }}" role="status"></span>
       {% endif %}
     </div>
+    {% endif %}
+    {% if paper.overview %}
+    <dialog class="paper-overview" aria-labelledby="overview-{{ paper.id }}">
+      <div class="overview-content">
+        <header class="overview-header">
+          <h2 id="overview-{{ paper.id }}">{{ overview.name | escape }}</h2>
+          <span>{{ paper.venue }} {{ paper.year }}</span>
+          <form method="dialog"><button type="submit" aria-label="Close overview" autofocus>×</button></form>
+        </header>
+        <p class="overview-question">{{ overview.question | escape }}</p>
+        <dl class="overview-points">
+          <div><dt>Observation</dt><dd>{{ overview.observation | escape }}</dd></div>
+          <div><dt>Key idea</dt><dd>{{ overview.idea | escape }}</dd></div>
+          <div><dt>Takeaway</dt><dd>{{ overview.takeaway | escape }}</dd></div>
+        </dl>
+        {% assign overview_figure = overview_path | append: '.png' | relative_url %}
+        <a class="overview-figure" href="{{ overview_figure }}" target="_blank" rel="noopener" aria-label="Open full-size {{ overview.name | escape }} figure in a new tab">
+          <img src="{{ overview_figure }}" width="{{ overview.figure_width }}" height="{{ overview.figure_height }}" alt="{{ overview.alt | escape }}" loading="lazy">
+        </a>
+      </div>
+    </dialog>
     {% endif %}
     {% if paper.bibtex and paper.bibtex != empty %}
     <pre class="pub-bibtex" tabindex="0" hidden>{{ paper.bibtex | escape }}</pre>

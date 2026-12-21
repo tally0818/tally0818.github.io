@@ -21,6 +21,23 @@
   preference.addEventListener('change', event => {
     if (!saved || saved === 'system') setTheme(event.matches);
   });
+
+  // Keep the PDF link usable without dialog support and for new-tab clicks.
+  document.querySelectorAll('.overview-link').forEach(link => {
+    const dialog = link.closest('.pub-entry').querySelector('.paper-overview');
+    if (!dialog || !dialog.showModal) return;
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+
   document.addEventListener('click', async event => {
     const button = event.target.closest('.cite-btn');
     if (!button) return;
